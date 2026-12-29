@@ -37,8 +37,10 @@ node serve.ts        # then open http://localhost:8080
 `physics` (friction, curl, sweeping, collisions, hog-line rule), `scoring`
 (house counting), `ai` (the GOLD skip's shot selection), `sheet` (arena and
 ice), `render` (stones, players, scoreboard, overlays), `input`, `audio`
-(synthesised rink sounds, no audio files), `shots` (deterministic screenshot
-scenes) and `main` (state machine and loop).
+(synthesised rink sounds, no audio files), `rng` (seeded mulberry32 random
+numbers plus a Gaussian helper, so AI shot errors and screenshot scenes are
+reproducible from a seed), `shots` (deterministic screenshot scenes) and
+`main` (state machine and loop).
 
 `main.ts` (Node 22) hands the entry in for
 [make.fun](https://make.fun/c/best-curling-game-20261228-2125): it copies

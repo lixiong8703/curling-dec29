@@ -58,8 +58,14 @@ const gameStats = treeStats(join(here, 'game'));
 const shots = existsSync(join(here, 'screenshots'))
   ? readdirSync(join(here, 'screenshots')).filter((n) => !n.startsWith('.')).sort()
   : [];
+const shotBytes = shots.map((n) => statSync(join(here, 'screenshots', n)).size);
+const shotsTotal = shotBytes.reduce((a, b) => a + b, 0);
+const shotsLargest = shotBytes.length ? Math.max(...shotBytes) : 0;
 console.log(`game/: ${gameStats.files} files, ${gameStats.bytes} bytes`);
 console.log(`screenshots/: ${shots.length} (${shots.join(', ') || 'none'})`);
+console.log(
+  `screenshots bytes: ${shotsTotal} total, largest ${shotsLargest} of ${caps.screenshots.max_bytes} per-file cap`,
+);
 if (shots.length < 3 || shots.length > 4) {
   console.error('main.ts: screenshots/ must hold 3 or 4 images');
   process.exitCode = 1;
